@@ -1,0 +1,89 @@
+# <!DOCTYPE html>
+<html>
+<head>
+    <title>Click Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+            margin-top: 80px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        button {
+            font-size: 30px;
+            padding: 20px 40px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background: #38bdf8;
+            color: black;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        #score {
+            font-size: 50px;
+            margin: 20px;
+        }
+
+        #time {
+            font-size: 20px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎮 Click Game</h1>
+    <p>Klicke so oft du kannst in 10 Sekunden!</p>
+
+    <div id="time">Zeit: 10</div>
+    <div id="score">0</div>
+
+    <button onclick="clickMe()">CLICK ME</button>
+
+    <script>
+        let score = 0;
+        let timeLeft = 10;
+        let gameStarted = false;
+
+        function clickMe() {
+            if (!gameStarted) {
+                startGame();
+            }
+
+            if (timeLeft > 0) {
+                score++;
+                document.getElementById("score").innerText = score;
+            }
+        }
+
+        function startGame() {
+            gameStarted = true;
+
+            let timer = setInterval(function () {
+                timeLeft--;
+
+                document.getElementById("time").innerText = "Zeit: " + timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Zeit vorbei! Dein Score: " + score);
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
